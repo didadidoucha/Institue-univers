@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription | Institut Univers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #fbfbfd;
+            color: #1d1d1f;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .apple-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+        }
+
+        .input-light {
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .input-light:focus {
+            background: #ffffff;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+            outline: none;
+        }
+
+        .pdf-warning {
+            background: #fff7ed;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .file-input-container {
+            position: relative;
+            border: 2px dashed #e5e7eb;
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .file-input-container:hover {
+            border-color: #f59e0b;
+            background: #fffcf9;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #1d1d1f;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .step-hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION AVEC RETOUR ACCUEIL -->
+    <nav class="glass-nav sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between h-20 items-center">
+            <!-- Bloc Logo -->
+            <div class="flex items-center gap-4 cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="bg-white p-1 rounded-2xl border border-black/5">
+                    <img src="images/logo.jpg.jpg" alt="Logo" class="h-10 w-auto rounded-xl">
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-tight">INSTITUT</span>
+                    <span class="text-[10px] font-black tracking-[0.4em] text-orange-500 uppercase">Univers</span>
+                </div>
+            </div>
+
+            <!-- Bouton Retour Accueil -->
+            <a href="Acceuil.html" class="flex items-center gap-2 text-xs font-bold text-gray-500 hover:text-orange-500 transition-all group">
+                <span class="hidden md:inline tracking-widest">RETOUR </span>
+                <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-all">
+                    <i class="fas fa-home"></i>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <main class="py-16 px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- ÉTAPE 1 : CHOIX DU PROFIL -->
+            <div id="step-choice" class="space-y-10">
+                <div class="text-center">
+                    <h1 class="text-5xl font-extrabold tracking-tight mb-4">Bienvenue.</h1>
+                    <p class="text-gray-500">Choisissez votre profil pour continuer l'inscription.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Option Candidat -->
+                    <div onclick="showForm('candidate')" class="apple-card p-10 cursor-pointer hover:scale-105 transition-transform text-center group">
+                        <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <i class="fas fa-user-graduate text-2xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold italic">Je suis Candidat</h2>
+                        <p class="text-xs text-gray-400 mt-2">Je souhaite m'inscrire à une formation</p>
+                    </div>
+
+                    <!-- Option Formateur -->
+                    <div onclick="showForm('trainer')" class="apple-card p-10 cursor-pointer hover:scale-105 transition-transform text-center group">
+                        <div class="w-16 h-16 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-orange-600 group-hover:text-white transition-all">
+                            <i class="fas fa-chalkboard-teacher text-2xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold italic">Je suis Formateur</h2>
+                        <p class="text-xs text-gray-400 mt-2">Je souhaite rejoindre l'équipe pédagogique</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ÉTAPE 2 : FORMULAIRE DÉTAILLÉ -->
+            <div id="registration-container" class="step-hidden">
+                <button onclick="goBack()" class="mb-8 font-bold text-gray-400 hover:text-black flex items-center gap-2 transition-colors">
+                    <i class="fas fa-arrow-left"></i> Revenir au choix du profil
+                </button>
+
+                <div class="apple-card p-8 md:p-12">
+                    <h2 id="form-title" class="text-3xl font-black mb-8 uppercase tracking-tight">INSCRIPTION</h2>
+
+                    <!-- Alerte PDF -->
+                    <div class="pdf-warning flex items-start gap-4">
+                        <i class="fas fa-exclamation-triangle text-orange-600 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-orange-800 uppercase text-xs tracking-widest">Format de fichier strict</h4>
+                            <p class="text-sm text-orange-700 leading-relaxed mt-1">
+                                Seul le format <strong>PDF</strong> est accepté. Veuillez compresser vos fichiers avant l'envoi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="main-form" class="space-y-8">
+                        <!-- Informations de base -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black uppercase ml-2 text-gray-400">Nom</label>
+                                <input type="text" placeholder="Ex: Benali" required class="input-light w-full rounded-2xl px-6 py-4">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black uppercase ml-2 text-gray-400">Prénom</label>
+                                <input type="text" placeholder="Ex: Mohamed" required class="input-light w-full rounded-2xl px-6 py-4">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black uppercase ml-2 text-gray-400">Email professionnel</label>
+                                <input type="email" placeholder="contact@exemple.com" required class="input-light w-full rounded-2xl px-6 py-4">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black uppercase ml-2 text-gray-400">Numéro de téléphone</label>
+                                <input type="tel" placeholder="05XX XX XX XX" required class="input-light w-full rounded-2xl px-6 py-4">
+                            </div>
+                        </div>
+
+                        <!-- Champs Spécifiques Candidat -->
+                        <div id="candidate-fields" class="grid md:grid-cols-2 gap-6 step-hidden">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black uppercase ml-2 text-gray-400">Préférence horaire</label>
+                                <select class="input-light w-full rounded-2xl px-6 py-4 appearance-none">
+                                    <option>Matin (08h00 - 12h00)</option>
+                                    <option>Après-midi (13h00 - 17h00)</option>
+                                    <option>Soir / Weekend</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black uppercase ml-2 text-gray-400">Niveau d'étude actuel</label>
+                                <input type="text" placeholder="Ex: Bac +2, 3AS..." class="input-light w-full rounded-2xl px-6 py-4">
+                            </div>
+                        </div>
+
+                        <!-- Documents -->
+                        <div class="space-y-4 pt-4">
+                            <h3 class="text-xs font-black uppercase tracking-[0.2em] text-gray-400 border-b pb-2">Documents du dossier (PDF)</h3>
+                            <div class="grid md:grid-cols-1 gap-4">
+                                <div class="file-input-container">
+                                    <label class="text-xs font-bold block mb-2">Extrait de naissance</label>
+                                    <input type="file" accept="application/pdf" required class="w-full text-xs">
+                                </div>
+                                
+                                <div class="file-input-container">
+                                    <label id="dynamic-file-label" class="text-xs font-bold block mb-2">Document justificatif</label>
+                                    <input type="file" accept="application/pdf" required class="w-full text-xs">
+                                </div>
+
+                                <div id="trainer-diploma" class="file-input-container step-hidden">
+                                    <label class="text-xs font-bold block mb-2">Dernier Diplôme obtenu</label>
+                                    <input type="file" accept="application/pdf" class="w-full text-xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sécurité -->
+                        <div class="grid md:grid-cols-2 gap-6 border-t pt-8">
+                            <input type="password" placeholder="Créer un mot de passe" required class="input-light w-full rounded-2xl px-6 py-4">
+                            <input type="password" placeholder="Confirmer le mot de passe" required class="input-light w-full rounded-2xl px-6 py-4">
+                        </div>
+
+                        <button type="submit" class="w-full bg-black text-white font-bold py-5 rounded-2xl hover:bg-orange-500 transition-all shadow-xl shadow-black/10">
+                            CONFIRMER MON INSCRIPTION
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showForm(role) {
+            document.getElementById('step-choice').classList.add('step-hidden');
+            document.getElementById('registration-container').classList.remove('step-hidden');
+            
+            const trainerFields = document.getElementById('trainer-diploma');
+            const candidateFields = document.getElementById('candidate-fields');
+            const dynamicLabel = document.getElementById('dynamic-file-label');
+            const formTitle = document.getElementById('form-title');
+
+            if(role === 'candidate') {
+                formTitle.innerText = "INSCRIPTION CANDIDAT";
+                candidateFields.classList.remove('step-hidden');
+                trainerFields.classList.add('step-hidden');
+                dynamicLabel.innerText = "Justificatif de Niveau / Certificat Scolaire (.pdf)";
+            } else {
+                formTitle.innerText = "INSCRIPTION FORMATEUR";
+                candidateFields.classList.add('step-hidden');
+                trainerFields.classList.remove('step-hidden');
+                dynamicLabel.innerText = "Curriculum Vitae détaillé (CV .pdf)";
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBack() {
+            document.getElementById('registration-container').classList.add('step-hidden');
+            document.getElementById('step-choice').classList.remove('step-hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Validation PDF stricte
+        document.getElementById('main-form').onsubmit = function(e) {
+            const inputs = document.querySelectorAll('input[type="file"]');
+            for (let input of inputs) {
+                if (input.files.length > 0) {
+                    const file = input.files[0];
+                    if (file.type !== "application/pdf") {
+                        alert("Erreur fatale : Le fichier '" + file.name + "' n'est pas un PDF. Inscription impossible.");
+                        e.preventDefault();
+                        return false;
+                    }
+                }
+            }
+            alert("✅ Dossier envoyé avec succès ! Nous traiterons vos documents PDF sous peu.");
+        };
+    </script>
+</body>
+</html>

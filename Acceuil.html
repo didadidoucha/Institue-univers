@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institut Univers | Plateforme de Formation en Ligne</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --primary-blue: #1e293b; 
+            --action-orange: #f59e0b; 
+            --button-blue: #0ea5e9; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #334155;
+            scroll-behavior: smooth;
+        }
+
+        .nav-bg {
+            background-color: #1e293b;
+        }
+
+        .hero-overlay {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 8px;
+        }
+
+        .btn-orange {
+            background-color: #f59e0b;
+            transition: all 0.3s ease;
+        }
+
+        .btn-orange:hover {
+            background-color: #d97706;
+            transform: translateY(-1px);
+        }
+
+        .btn-blue-action {
+            background-color: #0ea5e9;
+            transition: all 0.3s ease;
+        }
+
+        .btn-blue-action:hover {
+            background-color: #0284c7;
+        }
+
+        .course-card {
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .price-tag {
+            color: #f59e0b;
+            font-weight: 800;
+        }
+
+        /* Nouveau style pour le bouton Voir Plus cohérent avec ton design */
+        .btn-outline-more {
+            border: 2px solid #1e293b;
+            color: #1e293b;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-more:hover {
+            background: #1e293b;
+            color: white;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="nav-bg text-white sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='index.html'">
+                    <div class="bg-white p-2 rounded-lg flex items-center justify-center shadow-sm">
+                        <img src="images/logo.jpg.jpg" alt="Logo Institut Univers" class="h-12 w-auto object-contain">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold leading-none tracking-tight uppercase">Institut</span>
+                        <span class="text-sm font-light tracking-widest uppercase">Univers</span>
+                    </div>
+                </div>
+
+                <!-- Menu mis à jour avec lien Formations -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium uppercase tracking-wide">
+                    <a href="#" class="text-sky-400">Accueil</a>
+                    <a href="#presentation" class="hover:text-sky-400 transition">Présentation</a>
+                    <a href="formations.html" class="hover:text-sky-400 transition">Nos Formations</a> <!-- Lien ajouté -->
+                    <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
+                   
+                    <button onclick="toggleModal()" class="btn-blue-action px-6 py-2 rounded font-bold ml-4 text-xs">Se Connecter</button>
+                </div>
+
+                <div class="md:hidden">
+                    <button class="text-2xl"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section Hero -->
+    <header class="relative h-[550px] overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80" alt="Étudiants" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/30 flex items-center justify-center px-6">
+            <div class="max-w-3xl hero-overlay p-10 text-center text-white border border-white/20" data-aos="fade-up">
+                <h1 class="text-3xl md:text-5xl font-bold mb-6 leading-tight uppercase">
+                    Bienvenue sur la plateforme <br> de formation en ligne <br> Institut Univers
+                </h1>
+                <p class="text-lg md:text-xl mb-10 opacity-90 font-light">
+                    Accédez à des formations certifiantes et à un enseignement d'excellence où que vous soyez.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#formations" class="btn-orange text-white px-10 py-4 rounded font-bold text-lg inline-block">
+                        Formations Populaires
+                    </a>
+                    <a href="preinscreption.html" class="bg-white/10 hover:bg-white/20 backdrop-blur text-white px-10 py-4 rounded font-bold text-lg inline-block border border-white/30 transition">
+                        S'inscrire
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Présentation -->
+    <section id="presentation" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 uppercase tracking-tight">Présentation</h2>
+                <p class="text-slate-600 leading-relaxed mb-6">
+                    L'Institut Univers est un leader de la formation professionnelle en Algérie. Nous nous engageons à fournir des programmes pédagogiques de haute qualité, adaptés aux exigences du marché du travail actuel.
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                    Notre plateforme en ligne permet à chaque étudiant de progresser à son rythme tout en bénéficiant d'un encadrement expert et de supports de cours modernes.
+                </p>
+            </div>
+            <div class="rounded-lg overflow-hidden shadow-xl" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Présentation Institut">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Formations -->
+    <section id="formations" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2 uppercase tracking-wide">Formations Populaires</h2>
+                <div class="w-20 h-1 bg-sky-500 mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Formation 1 -->
+                <div class="course-card rounded-lg overflow-hidden bg-white" data-aos="fade-up">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-sky-500 text-white text-[10px] font-bold px-3 py-1 rounded uppercase">Technologie</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4 uppercase">Développement Web</h3>
+                        <div class="space-y-3 mb-6 flex-grow text-sm">
+                            <div><i class="fas fa-clock w-6 text-sky-500"></i> Durée : <strong>06 Mois</strong></div>
+                            <div><i class="fas fa-tag w-6 text-sky-500"></i> Tarif : <strong class="price-tag">35,000 DA</strong></div>
+                        </div>
+                        <a href="preinscreption.html" class="btn-blue-action text-center text-white py-3 rounded font-bold text-xs uppercase tracking-widest">S'inscrire</a>
+                    </div>
+                </div>
+
+                <!-- Formation 2 -->
+                <div class="course-card rounded-lg overflow-hidden bg-white" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-pink-500 text-white text-[10px] font-bold px-3 py-1 rounded uppercase">Social</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4 uppercase">Éducatrice en Crèche</h3>
+                        <div class="space-y-3 mb-6 flex-grow text-sm">
+                            <div><i class="fas fa-clock w-6 text-sky-500"></i> Durée : <strong>03 Mois</strong></div>
+                            <div><i class="fas fa-tag w-6 text-sky-500"></i> Tarif : <strong class="price-tag">18,500 DA</strong></div>
+                        </div>
+                        <a href="preinscreption.html" class="btn-blue-action text-center text-white py-3 rounded font-bold text-xs uppercase tracking-widest">S'inscrire</a>
+                    </div>
+                </div>
+
+                <!-- Formation 3 -->
+                <div class="course-card rounded-lg overflow-hidden bg-white" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded uppercase">Santé</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4 uppercase">Vendeur en Pharmacie</h3>
+                        <div class="space-y-3 mb-6 flex-grow text-sm">
+                            <div><i class="fas fa-clock w-6 text-sky-500"></i> Durée : <strong>04 Mois</strong></div>
+                            <div><i class="fas fa-tag w-6 text-sky-500"></i> Tarif : <strong class="price-tag">22,000 DA</strong></div>
+                        </div>
+                        <a href="preinscreption.html" class="btn-blue-action text-center text-white py-3 rounded font-bold text-xs uppercase tracking-widest">S'inscrire</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LE BOUTON "VOIR PLUS" AJOUTÉ ICI -->
+            <div class="text-center" data-aos="fade-up">
+                <a href="formations.html" class="btn-outline-more px-12 py-4 rounded font-bold uppercase tracking-widest inline-flex items-center gap-3 transition-all">
+                    Voir toutes nos formations 
+                    <i class="fas fa-plus-circle"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="nav-bg text-white py-16 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <span class="text-xl font-bold tracking-tight mb-6 block uppercase">Institut Univers</span>
+                <p class="text-xs text-slate-400 leading-relaxed uppercase tracking-tighter">Votre partenaire vers le succès professionnel et l'excellence académique en Algérie.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-sm uppercase">Contact & Support</h4>
+                <ul class="text-xs text-slate-400 space-y-4">
+                    <li><i class="fas fa-phone mr-2 text-sky-400"></i> +213 34 334 864</li>
+                    <li><i class="fas fa-envelope mr-2 text-sky-400"></i> institutunivers@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt mr-2 text-sky-400"></i> Akbou 06001 - Bejaia</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-sm uppercase">Suivez-nous</h4>
+                <div class="flex justify-center md:justify-start gap-6 text-xl">
+                    <a href="#" class="hover:text-sky-400 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-sky-400 transition"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="hover:text-sky-400 transition"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-700 text-center text-[10px] text-slate-500 uppercase tracking-widest">
+            © 2026 Institut Univers — Tous droits réservés
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+<div id="loginModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/60 backdrop-blur-sm p-6">
+    <div class="w-full max-w-md bg-white rounded-lg p-10 relative shadow-2xl">
+        <button onclick="toggleModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600">
+            <i class="fas fa-times text-xl"></i>
+        </button>
+        <h2 class="text-2xl font-bold text-slate-800 mb-8 text-center uppercase tracking-tight">Connexion</h2>
+        <form class="space-y-6">
+            <input type="text" placeholder="Email" class="w-full border border-slate-200 rounded px-5 py-3 outline-none focus:border-sky-500 text-sm">
+            <input type="password" placeholder="Mot de passe" class="w-full border border-slate-200 rounded px-5 py-3 outline-none focus:border-sky-500 text-sm">
+            
+            <!-- Le bouton avec la redirection ajoutée ici -->
+            <button type="button" 
+                    onclick="window.location.href='EspaceFormteur.html'" 
+                    class="btn-blue-action w-full text-white py-3 rounded font-bold uppercase text-sm tracking-wide">
+                Se connecter
+            </button>
+        </form>
+    </div>
+</div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        
+        function toggleModal() {
+            const m = document.getElementById('loginModal');
+            m.classList.toggle('hidden');
+            document.body.style.overflow = m.classList.contains('hidden') ? 'auto' : 'hidden';
+        }
+    </script>
+</body>
+</html>
